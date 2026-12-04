@@ -1,0 +1,109 @@
+
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# Environment Variables and Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# Jupyter Notebook
+# ==========================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ==========================================
+# IDE Settings
+# ==========================================
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ==========================================
+# Operating System
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Raw and Processed Datasets
+# ==========================================
+data/raw/*
+data/interim/*
+data/processed/*
+data/external/*
+
+# Keep directory structure in Git
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+
+# Dataset formats
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.jsonl
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# Machine Learning Models and Checkpoints
+# ==========================================
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+models/
+
+# ==========================================
+# Logs
+# ==========================================
+logs/*
+*.log
+!logs/.gitkeep
+
+# ==========================================
+# Generated Reports and Outputs
+# ==========================================
+reports/results/*
+reports/figures/*
+reports/tables/*
+
+!reports/results/.gitkeep
+!reports/figures/.gitkeep
+!reports/tables/.gitkeep
+
+# ==========================================
+# Temporary Files
+# ==========================================
+*.tmp
+*.temp
+*.bak
+*.old
+.cache/
