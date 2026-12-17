@@ -51,6 +51,7 @@ data/raw/*
 data/interim/*
 data/processed/*
 data/external/*
+!data/exports/labelled_classification_sample.json
 
 # Keep directory structure in Git
 !data/raw/.gitkeep
