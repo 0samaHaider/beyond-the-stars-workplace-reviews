@@ -1,0 +1,4 @@
+,Complaint sentences,Matched non-complaint spans
+Highlighted % (>=1x),53.39,29.54
+Overlooked % (<0.5x),11.96,21.22
+Median salience ratio,1.04,0.8

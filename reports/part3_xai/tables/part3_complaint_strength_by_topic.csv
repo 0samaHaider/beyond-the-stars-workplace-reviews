@@ -1,0 +1,7 @@
+topic,Complaint_Records,Mean_Net_SHAP,Median_Net_SHAP,Mean_Absolute_SHAP,Mean_Absolute_SHAP_Per_Token
+career_opportunities,568,-0.013042,0.016372,0.179022,0.020393
+compensation_benefits,764,-0.088857,-0.062212,0.212863,0.02865
+culture_values,326,-0.053439,-0.021905,0.205099,0.022803
+diversity_inclusion,30,-0.028172,0.010172,0.187491,0.023619
+senior_management,514,-0.116196,-0.093255,0.254523,0.027773
+work_life_balance,1012,-0.014685,0.017153,0.171405,0.021109

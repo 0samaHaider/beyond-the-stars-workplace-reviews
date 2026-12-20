@@ -1,0 +1,8 @@
+Measurement,Result
+Original complaint-topic records,3301.0
+Successfully matched records,3214.0
+Unmatched records,87.0
+Reviews with matched complaints,2458.0
+Reviews without matched complaints,42.0
+Matching success rate (%),97.36
+Review coverage (%),98.32
