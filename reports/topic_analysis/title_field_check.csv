@@ -1,0 +1,3 @@
+check,reviews,pct
+reviews whose title mentions a topic keyword,8022,21.027522935779817
+reviews where the title adds a topic missing from pros and cons,3186,8.35124508519004

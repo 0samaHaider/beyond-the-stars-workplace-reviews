@@ -1,0 +1,7 @@
+topic,labelled,correct,precision,ci95_low,ci95_high
+career_opportunities,30,27,0.9,0.744,0.965
+compensation_benefits,30,28,0.933,0.787,0.982
+culture_values,30,23,0.767,0.591,0.882
+diversity_inclusion,30,28,0.933,0.787,0.982
+senior_management,30,28,0.933,0.787,0.982
+work_life_balance,30,27,0.9,0.744,0.965

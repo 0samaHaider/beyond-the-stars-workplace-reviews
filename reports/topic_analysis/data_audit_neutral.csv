@@ -1,0 +1,11 @@
+step,value
+reviews with the wanted rating in the raw file,2283052.0
+random pool drawn from them (before cleaning),30000.0
+after removing exact duplicates,29927.0
+after removing duplicates after normalising the text,29909.0
+companies in the sample (before the cap),5433.0
+most reviews from one company (before the cap),414.0
+"share of reviews from the 10 biggest companies, % (before the cap)",8.25
+after the company cap (50 per company),25754.0
+final sample,20000.0
+companies in the final sample,4777.0
