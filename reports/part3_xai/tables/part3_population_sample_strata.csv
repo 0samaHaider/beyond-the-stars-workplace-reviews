@@ -1,0 +1,7 @@
+stratum,Population_Count,Sample_Count,Population_%,Sample_%,Expected_Sample,Difference_pp
+High | Single topic,11827,1624,64.962,64.96,1624.053,-0.002
+High | Multiple topics,2903,399,15.945,15.96,398.632,0.015
+Moderate | Single topic,1752,240,9.623,9.6,240.58,-0.023
+Low | Single topic,708,97,3.889,3.88,97.221,-0.009
+Moderate | Multiple topics,668,92,3.669,3.68,91.728,0.011
+Low | Multiple topics,348,48,1.911,1.92,47.786,0.009

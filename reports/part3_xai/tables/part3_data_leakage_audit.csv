@@ -1,0 +1,6 @@
+Stage,Count
+Original high-rated reviews,38129
+Reviews with identified complaints,20415
+Reviews excluded due to matching IDs,80
+Additional reviews excluded due to matching text,0
+Final eligible reviews,20335

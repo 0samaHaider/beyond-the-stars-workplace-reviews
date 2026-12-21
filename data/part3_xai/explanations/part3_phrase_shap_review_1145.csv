@@ -1,0 +1,9 @@
+review_id,Phrase,Category,SHAP_contribution,Influence
+1145,"Overall, a good place to work",Praise,0.0958753160511454,Towards positive
+1145,Work from home,Praise,0.02155356928706169,Towards positive
+1145,Work-life balance,Praise,0.038317498496987595,Towards positive
+1145,Earned days off,Praise,-0.020056708038530567,Away from positive
+1145,Competitive salary,Praise,0.001764591613953763,Towards positive
+1145,Expensive extended healthcare benefits,Complaint,0.014172642930027318,Towards positive
+1145,High workload,Complaint,0.003636979826671235,Towards positive
+1145,Constant process changes,Complaint,-0.005247505053001292,Away from positive

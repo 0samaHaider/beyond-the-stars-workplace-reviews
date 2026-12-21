@@ -1,0 +1,11 @@
+review_id,complaint_sentence,topic,positive_probability,net_shap
+5335962,"a really commercial ad competitive work environment, hard to balance work and life",culture_values,0.845126211643219,0.2631513798565027
+218760,"High workload at times,  bonus structure could be better,  limited politics, sometimes complex nature of work,  None",compensation_benefits,0.9913902282714844,0.15960560882320773
+8781980,Work pressure and sometimes need to work overtime,work_life_balance,0.9823525547981262,0.1591883627476082
+2183590,Growth can be very difficult in Support functions,career_opportunities,0.9756820797920227,0.12270260498755509
+2571582,I did not appreciate there mentor program when I needed help and that I paid fees and they took a percentage of my commision,career_opportunities,0.9696966409683228,0.11845333948166983
+1534480,It's hard work which isn't exactly a con if you have the work ethic to keep up but it can be a lot at times,culture_values,0.9912450909614563,0.1118592727356232
+3005465,People often called in and the extra workload became too stressful sometimes,work_life_balance,0.9864841103553772,0.09836325951163535
+9893009,They work you hard and your schedule sucks most of the time but thats retail,work_life_balance,0.9240928292274475,0.09164279730369648
+7763465,Physical job with having to stand for long periods of time,work_life_balance,0.9910629987716675,0.09088047780096531
+1273549,limited oppurunities for growth are available,career_opportunities,0.9758135080337524,0.08752658466498058

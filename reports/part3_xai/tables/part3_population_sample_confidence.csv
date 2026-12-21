@@ -1,0 +1,4 @@
+confidence_group,Population_Count,Sample_Count,Population_%,Sample_%,Expected_Sample,Difference_pp
+Low,1056,145,5.8,5.8,145.007,-0.0
+Moderate,2420,332,13.292,13.28,332.308,-0.012
+High,14730,2023,80.907,80.92,2022.685,0.013

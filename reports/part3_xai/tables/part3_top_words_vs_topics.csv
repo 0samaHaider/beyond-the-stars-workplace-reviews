@@ -1,0 +1,31 @@
+word,count,mean,pushes,matches_single_word_keyword_of,inside_a_topic_phrase
+great,1528,0.07882472457100402,towards positive,-,-
+wonderful,48,0.07539366213594646,towards positive,-,-
+excellent,118,0.07355761105792252,towards positive,-,-
+amazing,99,0.07022775379139773,towards positive,-,-
+best,179,0.06926164383518382,towards positive,-,-
+awesome,63,0.06597811511786102,towards positive,-,-
+sometimes,159,0.06591967461665055,towards positive,-,-
+flexibility,72,0.06147561995952912,towards positive,work_life_balance,-
+fair,29,0.05970035353278077,towards positive,-,-
+good,1656,0.05439278569457598,towards positive,-,-
+solid,28,0.05283767461614917,towards positive,-,-
+diverse,30,0.05179778624429465,towards positive,diversity_inclusion,-
+cons,31,0.050036588734031655,towards positive,-,-
+oriented,23,0.04935289766072776,towards positive,-,-
+understanding,27,0.04915719891211901,towards positive,-,-
+poor,51,-0.25009996458369405,away from positive,-,-
+lack,73,-0.16890913651110284,away from positive,-,-
+no,261,-0.1578675240047123,away from positive,-,-
+low,196,-0.09927306598234267,away from positive,-,-
+bad,78,-0.09098049640217493,away from positive,-,-
+turnover,22,-0.07649688773256212,away from positive,-,-
+politics,63,-0.07601129848125633,away from positive,culture_values,-
+political,22,-0.06648916063194564,away from positive,culture_values,-
+wage,27,-0.06536890119443221,away from positive,compensation_benefits,-
+not,618,-0.06530058970220232,away from positive,-,-
+don,71,-0.05824572231174041,away from positive,-,-
+rate,21,-0.057968263854861216,away from positive,-,-
+compensation,92,-0.05689413625081394,away from positive,compensation_benefits,-
+management,517,-0.05412557960330285,away from positive,senior_management,-
+money,40,-0.04830379506371948,away from positive,-,-

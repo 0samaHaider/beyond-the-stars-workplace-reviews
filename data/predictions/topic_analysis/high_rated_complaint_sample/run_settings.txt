@@ -1,0 +1,6 @@
+input file: high_rated_complaint_sample.parquet (38129 reviews)
+id column: review_id
+embedding model: sentence-transformers/all-MiniLM-L6-v2
+semantic threshold: 0.5, by topic: {'diversity_inclusion': 0.55}
+fields used: pros and cons (title is not used)
+flags: mentions_*, praise_*, complaint_* (Cons sentence), strict_complaint_* (Cons sentence not clearly positive)
