@@ -1,275 +1,158 @@
+# Beyond the Stars: Sentiment, Topics and Explanations on Workplace Reviews
 
-# Beyond the Stars: Do Classifier Explanations Surface Complaints in Highly Rated Workplace Reviews?
+This project analyses Glassdoor reviews to show employers what employees praise and what they criticise. It has three parts:
 
-## Business Intelligence and Big Data Analysis
+1. **Classification:** is a review positive or negative?
+2. **Topic analysis:** which of six workplace topics does it praise or criticise?
+3. **Explanation:** which words drive the best classifier, and do they include the complaints?
 
-### Project Overview
+**Research question:** in 4–5 star reviews, do topic analysis and the classifier's explanations draw attention to the same complaints?
 
-This project investigates whether topic analysis and machine learning model explanations identify the same recurring workplace complaints in highly rated Glassdoor reviews.
+**Short answer:** only in part. 53.2% of 4–5 star reviews contain a complaint. The most common one, work/life balance, is the one that the explanations least often treat as negative.
 
-The main objective is to understand whether employee complaints can still be found in reviews with positive overall ratings (4–5 stars), and whether different analytical approaches highlight similar workplace issues.
+**Authors:** Osama Haider, Victoria Antai Bassey, Meeran
+**Course:** Business Intelligence and Big Data Analysis, MS Data Science, University of Milano-Bicocca
+**Report:** [reports/TransparentReviews_report.pdf](reports/TransparentReviews_report.pdf)
 
-### Research Question
+## Main results
 
-**Among 4–5-star Glassdoor reviews, how often do topic analysis and the best classifier's explanations surface each recurring workplace complaint, and do they draw attention to the same issues?**
+### Classification
 
-### Project Objectives
+| Set | Model | Accuracy | Macro-F1 |
+|---|---|---:|---:|
+| Validation | Majority class | 0.7328 | 0.4229 |
+| Validation | Frozen BERT-Tiny + logistic regression | 0.7848 | 0.7517 |
+| Validation | TF-IDF + logistic regression | 0.8791 | 0.8544 |
+| Validation | **Fine-tuned BERT-Tiny (selected)** | **0.8967** | **0.8613** |
+| Test | Fine-tuned BERT-Tiny | 0.8993 | 0.8556 |
 
-The project is divided into three main parts:
+On the test set, the model finds 96.5% of positive reviews and 70.1% of negative ones.
 
-**Part 1 — Data Preparation and Classification**
-- Inspect and understand the Glassdoor dataset.
-- Clean and prepare review data.
-- Create sentiment labels:
-  - 1–2 stars: Negative
-  - 4–5 stars: Positive
-  - 3 stars: Excluded from classifier training.
-- Develop and evaluate multiple classification models.
-- Select the best-performing classifier.
-- Analyse three-star reviews separately.
+### Topics and explanations
 
-**Part 2 — Topic and Polarity Analysis**
-- Identify recurring workplace topics in employee reviews.
-- Analyse the polarity of each identified topic.
-- Distinguish between praised, criticised, and mixed workplace aspects.
-- Compare topic patterns across different rating groups.
-- Validate topic assignments and polarity results.
+| Topic | Complaint, 1–2 stars | Complaint, 3 stars | Complaint, 4–5 stars | SHAP opposes the positive prediction |
+|---|---:|---:|---:|---:|
+| Work/life balance | 27.3% | 23.5% | 19.2% | 42.7% |
+| Compensation and benefits | 33.9% | 28.9% | 17.8% | 74.2% |
+| Career opportunities | 23.5% | 19.0% | 12.4% | 43.5% |
+| Senior management | 51.4% | 28.8% | 11.1% | 77.8% |
+| Culture and values | 27.7% | 15.0% | 7.4% | 58.9% |
+| Diversity and inclusion | 4.8% | 1.8% | 0.8% | 46.7% (30 records) |
 
-**Part 3 — Explainable AI and Comparison**
-- Apply explainability techniques to the selected classifier.
-- Identify which words and phrases influence model predictions.
-- Examine whether explanations surface workplace complaints in highly rated reviews.
-- Compare classifier explanations with topic-analysis results.
-- Identify agreements, disagreements, and recurring patterns.
+- **Topic quality:** checked by hand on 180 sentences, the topic is right in 89.4% and the polarity in 99.4%. On 60 whole reviews, recall is only 0.48 in the cons and 0.36 in the pros, so the real complaint rates may be higher.
+- **Explanations:** SHAP highlights 50.0% of 2,828 complaint sentences. Deleting a complaint raises the positive probability in 78.3% of cases, but changes the predicted class in only 0.28%.
 
-### Dataset
+## Data
 
-The project uses the Glassdoor employee-review dataset containing approximately 9.9 million reviews.
+The source is [Glassdoor Job Reviews 2](https://www.kaggle.com/datasets/davidgauthier/glassdoor-job-reviews-2) on Kaggle: 9,901,889 reviews from January 2008 to July 2023. The raw file (about 3.7 GB) is not in this repository.
 
-The original dataset includes information such as:
+| Stage | Reviews |
+|---|---:|
+| Raw file | 9,901,889 |
+| After removing invalid ratings and duplicates | 8,972,193 |
+| Loaded into MongoDB (three samples, overlaps removed) | 105,701 |
+| Labelled set: 1–2 stars negative, 4–5 stars positive | 30,000 |
+| Training / validation / test, split by company | 21,092 / 4,210 / 4,698 |
 
-- Overall rating
-- Review title
-- Pros
-- Cons
-- Company information
-- Job title
-- Review date
-- Recommendation indicators
-- Sub-ratings
+The topic rates use separate samples drawn from the raw file: 20,000 reviews with 1–2 stars, 20,000 with 3 stars and 38,150 with 4–5 stars, with at most 50 reviews per company.
 
-The main textual inputs used for analysis are:
-
-- `title`
-- `pros`
-- `cons`
-
-The original dataset is not included in this repository because of its size.
-
-### Methodology
-
-#### 1. Sentiment Classification
-
-Reviews are grouped into two classes:
-
-| Overall Rating | Sentiment |
-|---|---|
-| 1–2 stars | Negative |
-| 4–5 stars | Positive |
-| 3 stars | Separate analysis |
-
-The following approaches will be investigated:
-
-1. Majority-class baseline
-2. TF-IDF with Logistic Regression
-3. Frozen pretrained encoder with a classifier
-4. Fine-tuned pretrained encoder
-
-Model performance will be evaluated using:
-
-- Accuracy
-- Precision
-- Recall
-- Macro F1-score
-- Weighted F1-score
-- Confusion matrix
-
-#### 2. Three-Star Review Analysis
-
-Three-star reviews will be excluded from model training and analysed separately.
-
-The selected classifier will be used to score these reviews. Reviews will then be grouped into probability bands for further inspection and manual auditing.
-
-#### 3. Workplace Topic Analysis
-
-The initial workplace topics are:
-
-1. Career opportunities
-2. Compensation and benefits
-3. Senior management
-4. Work-life balance
-5. Culture and values
-6. Diversity and inclusion
-
-Topic assignment will be performed at sentence level using keyword matching and semantic similarity.
-
-Topic polarity will be classified as:
-
-- **Praised:** Topic appears in positive review content.
-- **Criticised:** Topic appears in negative review content.
-- **Mixed:** Both praise and criticism are present.
-
-#### 4. Explainability
-
-Explainability techniques such as LIME and SHAP will be investigated to understand which textual features influence the selected classifier's predictions.
-
-The analysis will focus on held-out 4–5-star reviews.
-
-#### 5. Final Comparison
-
-The final analysis will compare:
-
-- Workplace complaints identified through topic analysis.
-- Workplace complaints surfaced through classifier explanations.
-
-The comparison will examine which topics are identified by both approaches, which are identified by only one approach, and where the approaches disagree.
-
-### Repository Structure
+## Repository structure
 
 ```text
-beyond-the-stars-workplace-reviews/
-│
-├── README.md
-├── .gitignore
-├── requirements.txt
-│
-├── configs/
-│   └── project_config.yaml
-│
 ├── data/
-│   ├── raw/
-│   ├── interim/
-│   ├── processed/
-│   └── external/
-│
+│   ├── mongodb/                 Labelled set exported from MongoDB (JSON Lines)
+│   ├── sampled/                 4–5 star sample and the three topic samples
+│   ├── predictions/             Topic analysis results
+│   └── part3_xai/               Part III datasets, SHAP values and deletion tests
+├── models/classification/
+│   └── bert_tiny_fine_tuned/    Fine-tuned model and tokenizer
 ├── notebooks/
-│   ├── 01_data_understanding/
-│   ├── 02_data_preparation/
-│   ├── 03_classification/
-│   ├── 04_three_star_analysis/
-│   ├── 05_topic_analysis/
-│   ├── 06_explainability/
-│   └── 07_comparison/
-│
-├── src/
-│   ├── data/
-│   ├── features/
-│   ├── models/
-│   ├── analysis/
-│   └── visualization/
-│
-├── reports/
-│   ├── figures/
-│   ├── tables/
-│   └── results/
-│
-├── tests/
-└── logs/
+│   ├── 01_data_understanding/   01: dataset inspection
+│   ├── 02_data_preparation/     02: cleaning, 03: sampling, 04: splitting, MongoDB
+│   ├── 03_classification/       05: four classifiers
+│   ├── 04_three_star_analysis/  06: scoring of 3-star reviews
+│   ├── 05_analysis/             07: topic analysis
+│   └── PART3_analysis.ipynb     SHAP explanations and comparison with topics
+└── reports/
+    ├── topic_analysis/          Part II tables, figures and manual labels
+    └── part3_xai/               Part III tables, figures and its own README
 ```
 
-### Technologies and Libraries
+## Setup
 
-The project will primarily use Python and the following libraries:
-
-- **Data processing:** Pandas, NumPy
-- **Machine learning:** Scikit-learn
-- **Deep learning and NLP:** PyTorch, Transformers
-- **Text processing:** NLTK, spaCy
-- **Semantic similarity:** Sentence Transformers
-- **Explainability:** LIME, SHAP
-- **Visualisation:** Matplotlib, Seaborn
-- **Data storage:** MongoDB / PyMongo
-- **Development:** Jupyter Notebook
-
-Additional libraries may be introduced depending on the experiments.
-
-### Getting Started
-
-#### 1. Clone the repository
+The topic analysis and Part III ran on Python 3.12.10. Everything runs on a CPU.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/beyond-the-stars-workplace-reviews.git
-
+git clone https://github.com/0samaHaider/beyond-the-stars-workplace-reviews.git
 cd beyond-the-stars-workplace-reviews
-```
-
-#### 2. Create a virtual environment
-
-```bash
 python -m venv .venv
 ```
 
-Activate it:
-
-**Windows:**
-```bash
-.venv\Scripts\activate
-```
-
-**macOS / Linux:**
-```bash
-source .venv/bin/activate
-```
-
-#### 3. Install dependencies
+Activate the environment with `.venv\Scripts\activate` on Windows, or `source .venv/bin/activate` on macOS and Linux. Then install the packages:
 
 ```bash
-pip install -r requirements.txt
+pip install jupyter pandas numpy pyarrow matplotlib seaborn scikit-learn scipy torch transformers sentence-transformers vaderSentiment shap tqdm pymongo kagglehub
 ```
 
-#### 4. Prepare the dataset
+The exact versions used for Part III are in [part3_software_versions.csv](reports/part3_xai/tables/part3_software_versions.csv).
 
-Place the original dataset in:
+## How to run
 
-```text
-data/raw/
-```
+Start each notebook from its own folder, because the paths are relative to it.
 
-Expected filename:
+### Use the saved files (no raw data needed)
 
-```text
-all_reviews.csv
-```
+- **`07_topic_analysis.ipynb`** loads the saved topic samples. The first run downloads the `all-MiniLM-L6-v2` model.
+- **`PART3_analysis.ipynb`** uses the saved model, topic results and SHAP values.
 
-#### 5. Start working
+### Run the full pipeline
 
-Open the project in Jupyter Notebook or JupyterLab and begin with the notebooks in the following order:
+Notebook 01 downloads the raw file from Kaggle to `data/raw/all_reviews.csv`. If you already have the file, put it there yourself. Then run the notebooks in this order:
 
-1. Data Understanding
-2. Data Preparation
-3. Classification
-4. Three-Star Analysis
-5. Topic Analysis
-6. Explainability
-7. Final Comparison
+| Order | Notebook | Produces |
+|---:|---|---|
+| 1 | `01_dataset_inspection` | Raw file and a first look at the data |
+| 2 | `02_data_cleaning` | Cleaned dataset |
+| 3 | `03_data_sampling` | Labelled, 3-star and 4–5 star samples |
+| 4 | `mongodb_integration` | MongoDB collection and the labelled JSON export |
+| 5 | `04_data_splitting` | Company-based training, validation and test files |
+| 6 | `05_classification` | Four models and the test results |
+| 7 | `06_three_star_review_analysis` | Predictions for 3-star reviews |
+| 8 | `07_topic_analysis` | Topics, polarity and validation |
+| 9 | `PART3_analysis` | SHAP explanations and final comparison |
 
-### Important Experimental Considerations
+`mongodb_integration` needs a MongoDB server on `localhost:27017`, or a `MONGODB_URI` environment variable. Change `PROJECT_ROOT` in that notebook to your own folder first.
 
-- Use company-level splitting to avoid company overlap between training, validation, and test datasets.
-- Keep three-star reviews separate from classifier training and evaluation.
-- Avoid rating-related and other label-leaking features in model inputs.
-- Use fixed random seeds where appropriate.
-- Document experimental settings and model configurations.
-- Report actual experimental results rather than assumed or estimated findings.
+## Method in brief
 
-### Project Status
+- **No label leakage:** the model reads only the title, pros and cons. Ratings, sub-ratings, opinions and company details are left out.
+- **No company overlap:** no company appears in more than one of the training, validation and test sets.
+- **Topics:** keywords first, then sentence similarity when no keyword matches (cosine of at least 0.50, or 0.55 for diversity and inclusion). A topic in the pros is praise, and a topic in the cons is a complaint.
+- **Explanations:** SHAP Partition Explainer on 2,500 reviews of 4–5 stars that contain a complaint and are predicted positive. The results are tested by deleting each complaint.
+- **Random seed:** 42 for sampling and splitting.
 
-**Currently in the setup and data-understanding phase.**
+## Reproducibility notes
 
-Experimental results, visualisations, and final conclusions will be added as the project progresses.
+- The cleaned dataset and the split files are not in the repository. Notebooks 01–04 recreate them from the raw file.
+- Notebook 06 also needs `three_star_manual_review_sample_labeled.csv`, which is not in the repository. Without it, the notebook stops at section 7, after the predictions but before they are saved.
+- Fine-tuning does not fix a PyTorch seed, so a new training run can give slightly different scores. The saved model is the one used in the report.
+- The random-split company-overlap test and the classifier results by topic, both in the report, are not in the notebooks yet.
+- Do not overwrite the manual labels: `topic_validation_sentences.csv` and `topic_validation_reviews.csv` in `reports/topic_analysis/`, and `manual_validation_100.csv` in `reports/part3_xai/tables/`.
 
----
+## Limitations
 
-**Course:** Business Intelligence and Big Data Analysis  
-**Project:** Beyond the Stars  
-**Language:** Python
+- Labels come from star ratings, not from human judgement.
+- The classifier misses about 30% of negative test reviews, and its margin over TF-IDF is small (0.0069 Macro-F1).
+- The manual labels come from one annotator, so there is no agreement score.
+- The explanations cover only short 4–5 star reviews that the model predicts as positive.
+- The results do not show what causes dissatisfaction.
+
+## AI assistance
+
+Claude (Anthropic) helped check the report's numbers against the code, prepare the LaTeX and flow chart, and draft the slides and this README.
+
+## References
+
+- Devlin et al. (2019), *BERT*, NAACL-HLT.
+- Lundberg and Lee (2017), *A unified approach to interpreting model predictions*, NeurIPS.
+- Pedregosa et al. (2011), *Scikit-learn*, JMLR 12.
